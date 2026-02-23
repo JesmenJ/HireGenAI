@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HireGen AI — Dashboard</title>
+    <meta name="description"
+        content="Analyze your resume with HireGen AI. Get ATS score, skill gap analysis, resume rewrite, job matching, and interview prep in seconds." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="app.css" />
+</head>
+
+<body>
+
+    <!-- ── App Navigation ────────────────────────────────────── -->
+    <nav class="nav" id="appNav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">⚡</div>
+                HireGen AI
+            </a>
+            <div class="nav-links">
+                <span class="nav-link nav-link-active">Dashboard</span>
+                <a href="#" class="nav-link">History</a>
+                <a href="#" class="nav-link">Settings</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary btn-sm" id="newAnalysisBtn">+ New Analysis</button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"
+                    data-tooltip="Toggle theme">🌙</button>
+                <div class="user-avatar" data-tooltip="Profile">JD</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── App Shell ─────────────────────────────────────────── -->
+    <main class="app-shell">
+
+        <!-- ── Input Panel ──────────────────────────────────────── -->
+        <div class="input-panel" id="inputPanel">
+            <div class="input-panel-header">
+                <h2 class="input-panel-title">Analyze Your Resume</h2>
+                <p class="input-panel-subtitle">Upload a file or paste your resume text to get started</p>
+            </div>
+
+            <!-- Tabs: Upload vs Paste -->
+            <div class="tabs input-tabs" id="inputTabs">
+                <button class="tab-btn active" data-tab="upload" id="tabUpload">📎 Upload File</button>
+                <button class="tab-btn" data-tab="paste" id="tabPaste">✏️ Paste Text</button>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="tab-content" id="uploadContent">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-icon">📄</div>
+                    <p class="dropzone-title">Drag & drop your resume here</p>
+                    <p class="dropzone-sub">Supports PDF, DOCX, TXT — up to 5MB</p>
+                    <button class="btn btn-secondary" id="browseBtn">Browse Files</button>
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden />
+                </div>
+                <div class="file-preview" id="filePreview" hidden>
+                    <div class="file-preview-icon">📄</div>
+                    <div class="file-preview-info">
+                        <div class="file-preview-name" id="filePreviewName">resume.pdf</div>
+                        <div class="file-preview-size" id="filePreviewSize">—</div>
+                    </div>
+                    <button class="btn-ghost file-remove" id="fileRemove" aria-label="Remove file">✕</button>
+                </div>
+            </div>
+
+            <!-- Paste Zone -->
+            <div class="tab-content hidden" id="pasteContent">
+                <div class="paste-wrap">
+                    <textarea class="input paste-textarea" id="resumeText"
+                        placeholder="Paste your full resume text here...&#10;&#10;Include sections like: Summary, Experience, Education, Skills, etc."
+                        spellcheck="false"></textarea>
+                    <div class="paste-footer">
+                        <span class="char-count" id="charCount">0 characters</span>
+                        <button class="btn-ghost btn-sm" id="clearPasteBtn">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Role Input -->
+            <div class="job-role-wrap">
+                <label class="job-role-label" for="jobRole">Target Job Role <span
+                        class="text-muted font-medium">(optional)</span></label>
+                <div class="job-role-input-group">
+                    <span class="job-role-icon">🎯</span>
+                    <input type="text" class="input job-role-input" id="jobRole"
+                        placeholder="e.g. Software Engineer, Product Manager, Data Scientist..." />
+                </div>
+            </div>
+
+            <!-- Analyze Button -->
+            <button class="btn btn-primary analyze-btn" id="analyzeBtn" disabled>
+                <span class="analyze-btn-text">✦ Analyze My Resume</span>
+                <span class="analyze-btn-loader hidden">
+                    <span class="loader-spinner"></span> Analyzing...
+                </span>
+            </button>
+
+            <!-- Privacy Notice -->
+            <div class="privacy-notice">
+                🔒 <strong>Your privacy matters.</strong> We never store, share, or sell your resume data. Everything is
+                processed locally and discarded after your session.
+            </div>
+
+            <!-- Tips -->
+            <div class="input-tips">
+                <p class="tip-item">💡 Include your full resume for the best results</p>
+                <p class="tip-item">🎯 Add a target role for personalized skill gap analysis</p>
+            </div>
+        </div>
+
+        <!-- ── Results Panel ─────────────────────────────────────── -->
+        <div class="results-panel" id="resultsPanel">
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🤖</div>
+                <h3>Your analysis will appear here</h3>
+                <p>Upload or paste your resume and click "Analyze My Resume" to get your complete AI-powered review.</p>
+                <div class="empty-features">
+                    <span class="empty-feature">📊 ATS Score</span>
+                    <span class="empty-feature">🎯 Skill Gaps</span>
+                    <span class="empty-feature">✏️ Rewrite</span>
+                    <span class="empty-feature">🗂️ Job Match</span>
+                    <span class="empty-feature">🎤 Interview</span>
+                </div>
+            </div>
+
+            <!-- Results Content (hidden until analysis) -->
+            <div class="results-content hidden" id="resultsContent">
+
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div>
+                        <h2 class="results-title">Analysis Results</h2>
+                        <p class="results-meta" id="resultsMeta">Analyzed just now</p>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn-secondary btn-sm" id="copyReportBtn" data-tooltip="Copy report">📋 Copy
+                            Report</button>
+                        <button class="btn btn-secondary btn-sm" id="newAnalysisBtnResults">+ New</button>
+                    </div>
+                </div>
+
+                <!-- Result Tabs -->
+                <div class="result-tabs" id="resultTabs">
+                    <button class="result-tab active" data-result-tab="ats" id="rtAts">📊 ATS Score</button>
+                    <button class="result-tab" data-result-tab="skills" id="rtSkills">🎯 Skill Gaps</button>
+                    <button class="result-tab" data-result-tab="rewrite" id="rtRewrite">✏️ Rewrite</button>
+                    <button class="result-tab" data-result-tab="jobs" id="rtJobs">🗂️ Job Match</button>
+                    <button class="result-tab" data-result-tab="interview" id="rtInterview">🎤 Interview</button>
+                </div>
+
+                <!-- ── ATS Score Tab ──────────────────────────────────── -->
+                <div class="result-tab-content" id="tabAts">
+                    <div class="ats-grid">
+                        <div class="ats-score-card card">
+                            <h3 class="result-card-title">Overall ATS Score</h3>
+                            <div class="ats-score-wrap">
+                                <div class="score-ring-wrap">
+                                    <svg width="160" height="160" viewBox="0 0 160 160" id="scoreRingSvg">
+                                        <circle cx="80" cy="80" r="68" fill="none" stroke="var(--border)"
+                                            stroke-width="10" />
+                                        <circle cx="80" cy="80" r="68" fill="none" stroke="url(#scoreGrad)"
+                                            stroke-width="10" stroke-dasharray="427.26" stroke-dashoffset="427.26"
+                                            stroke-linecap="round" id="scoreArc" />
+                                        <defs>
+                                            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6366f1" />
+                                                <stop offset="100%" stop-color="#ec4899" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="score-ring-label">
+                                        <div class="ats-score-num" id="atsScoreNum">—</div>
+                                        <div class="ats-score-den">/100</div>
+                                    </div>
+                                </div>
+                                <div class="ats-score-info">
+                                    <div class="ats-score-status" id="atsScoreStatus">—</div>
+                                    <p class="ats-score-desc" id="atsScoreDesc">—</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ats-breakdown card">
+                            <h3 class="result-card-title">Score Breakdown</h3>
+                            <div class="breakdown-list" id="breakdownList"></div>
+                        </div>
+                    </div>
+
+                    <div class="ats-feedback card" id="atsFeedback">
+                        <h3 class="result-card-title">Key Recommendations</h3>
+                        <div class="feedback-list" id="atsFeedbackList"></div>
+                    </div>
+                </div>
+
+                <!-- ── Skills Tab ────────────────────────────────────── -->
+                <div class="result-tab-content hidden" id="tabSkills">
+                    <div class="skills-intro card">
+                        <div class="skills-intro-text">
+                            <h3 class="result-card-title">Skill Gap Analysis</h3>
+                            <p id="skillsIntroText"></p>
+                        </div>
+                    </div>
+
+                    <div class="skills-columns">
+                        <div class="skills-col card">
+                            <h4 class="skills-col-title missing">⚠️ Missing Skills</h4>
+                            <div class="skills-tag-grid" id="missingSkillsTags"></div>
+                        </div>
+                        <div class="skills-col card">
+                            <h4 class="skills-col-title present">✓ Present Skills</h4>
+                            <div class="skills-tag-grid" id="presentSkillsTags"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Rewrite Tab ───────────────────────────────────── -->
+                <div class="result-tab-content hidden" id="tabRewrite">
+                    <div class="rewrite-header-bar">
+                        <div>
+                            <h3 class="result-card-title">Resume Rewrite Suggestions</h3>
+                            <p class="text-muted text-sm">AI-improved bullet points with stronger action verbs and
+                                quantifiable impact</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="copyRewriteBtn">📋 Copy All</button>
+                    </div>
+                    <div class="rewrite-list" id="rewriteList"></div>
+                </div>
+
+                <!-- ── Job Match Tab ─────────────────────────────────── -->
+                <div class="result-tab-content hidden" id="tabJobs">
+                    <div class="jobs-intro card">
+                        <h3 class="result-card-title">Job Role Matching</h3>
+                        <p id="jobsIntroText"></p>
+                    </div>
+                    <div class="job-roles-list" id="jobRolesList"></div>
+                </div>
+
+                <!-- ── Interview Tab ─────────────────────────────────── -->
+                <div class="result-tab-content hidden" id="tabInterview">
+                    <div class="interview-intro card">
+                        <h3 class="result-card-title">Interview Preparation</h3>
+                        <p id="interviewIntroText"></p>
+                    </div>
+                    <div class="interview-sections" id="interviewSections"></div>
+                </div>
+
+            </div> <!-- /results-content -->
+        </div> <!-- /results-panel -->
+
+    </main>
+
+    <!-- ── Toast Notification ───────────────────────────────── -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

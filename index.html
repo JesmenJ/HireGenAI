@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireGen AI — Land Your Dream Job with AI-Powered Resumes</title>
+  <meta name="description"
+    content="HireGen AI analyzes your resume, scores ATS compatibility, identifies skill gaps, rewrites your resume, and prepares you for interviews — all powered by AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+
+<body>
+
+  <!-- ── Navigation ───────────────────────────────────────── -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        HireGen AI
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
+          🌙
+        </button>
+        <a href="app.html" class="btn btn-secondary btn-sm">Sign in</a>
+        <a href="app.html" class="btn btn-primary btn-sm">Get started free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero section" id="hero">
+    <div class="hero-bg-blur hero-blur-1"></div>
+    <div class="hero-bg-blur hero-blur-2"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="section-label animate-fade-in-up">
+          ✦ AI-Powered Resume Intelligence
+        </div>
+        <h1 class="hero-title animate-fade-in-up delay-1">
+          Get hired faster with<br />
+          <span class="text-gradient">AI resume analysis</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up delay-2">
+          HireGen AI scores your resume against ATS systems, identifies skill gaps, rewrites weak sections, matches you
+          to roles, and preps you for interviews. All in seconds.
+        </p>
+        <div class="hero-actions animate-fade-in-up delay-3">
+          <a href="app.html" class="btn btn-primary btn-lg" id="heroCTA">
+            ✦ Analyze My Resume
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary btn-lg">
+            See How It Works →
+          </a>
+        </div>
+        <div class="hero-social-proof animate-fade-in-up delay-4">
+          <div class="proof-avatars">
+            <div class="proof-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">J</div>
+            <div class="proof-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">S</div>
+            <div class="proof-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">M</div>
+            <div class="proof-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">A</div>
+          </div>
+          <p class="proof-text">
+            <strong>12,400+</strong> job seekers improved their resumes this month
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fade-in-up delay-2">
+        <div class="hero-card card-glass hero-preview-card">
+          <div class="preview-header">
+            <div class="preview-dot red"></div>
+            <div class="preview-dot yellow"></div>
+            <div class="preview-dot green"></div>
+            <span class="preview-title">Resume Analysis</span>
+          </div>
+          <div class="preview-score-row">
+            <div class="preview-score-circle">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle cx="45" cy="45" r="38" fill="none" stroke="var(--border)" stroke-width="7" />
+                <circle cx="45" cy="45" r="38" fill="none" stroke="url(#previewGrad)" stroke-width="7"
+                  stroke-dasharray="238.76" stroke-dashoffset="57" stroke-linecap="round"
+                  transform="rotate(-90 45 45)" />
+                <defs>
+                  <linearGradient id="previewGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="preview-score-num">76</div>
+            </div>
+            <div class="preview-score-info">
+              <div class="preview-score-label">ATS Score</div>
+              <div class="preview-score-sub badge badge-amber">Needs Improvement</div>
+              <div class="preview-score-bar-wrap">
+                <div class="preview-score-bar" style="width:76%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-skills">
+            <div class="preview-skills-label">Missing Skills</div>
+            <div class="preview-tags">
+              <span class="badge badge-red">Docker</span>
+              <span class="badge badge-red">Kubernetes</span>
+              <span class="badge badge-amber">Go</span>
+              <span class="badge badge-amber">Redis</span>
+              <span class="badge badge-purple">GraphQL</span>
+            </div>
+          </div>
+          <div class="preview-roles">
+            <div class="preview-role-item">
+              <span class="role-name">Full Stack Engineer</span>
+              <span class="role-pct">92%</span>
+            </div>
+            <div class="preview-role-bar">
+              <div style="width:92%"></div>
+            </div>
+            <div class="preview-role-item">
+              <span class="role-name">Backend Engineer</span>
+              <span class="role-pct">85%</span>
+            </div>
+            <div class="preview-role-bar">
+              <div style="width:85%"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="floating-badge fb-1">
+          <span class="fb-icon">✓</span> Interview-ready tips
+        </div>
+        <div class="floating-badge fb-2">
+          <span class="fb-icon">⚡</span> Instant analysis
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Logos / Trust Bar ─────────────────────────────────── -->
+  <div class="trust-bar section-sm">
+    <div class="container">
+      <p class="trust-bar-label">Job seekers hired at companies like</p>
+      <div class="trust-logos">
+        <span class="trust-logo">Google</span>
+        <span class="trust-logo">Microsoft</span>
+        <span class="trust-logo">Amazon</span>
+        <span class="trust-logo">Meta</span>
+        <span class="trust-logo">Stripe</span>
+        <span class="trust-logo">Airbnb</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Features ──────────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header text-center scroll-reveal">
+        <div class="section-label">✦ Features</div>
+        <h2 class="section-title">Everything you need to land the job</h2>
+        <p class="section-subtitle">
+          Five powerful AI tools built into one seamless workflow — no complicated setup, just results.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card scroll-reveal delay-1">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">📊</div>
+          <h3 class="feature-title">ATS Score</h3>
+          <p class="feature-desc">Get scored against real ATS systems. We check keyword density, formatting, section
+            headers, and readability.</p>
+          <div class="feature-tag badge badge-purple">Instant</div>
+        </div>
+
+        <div class="feature-card scroll-reveal delay-2">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">🎯</div>
+          <h3 class="feature-title">Skill Gap Analysis</h3>
+          <p class="feature-desc">See exactly which skills recruiters look for in your target role that are missing from
+            your resume.</p>
+          <div class="feature-tag badge badge-pink">Role-specific</div>
+        </div>
+
+        <div class="feature-card scroll-reveal delay-3">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">✏️</div>
+          <h3 class="feature-title">Resume Rewrite</h3>
+          <p class="feature-desc">AI rewrites weak bullet points with strong action verbs and quantifiable impact
+            statements.</p>
+          <div class="feature-tag badge badge-green">AI-powered</div>
+        </div>
+
+        <div class="feature-card scroll-reveal delay-4">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">🗂️</div>
+          <h3 class="feature-title">Job Role Matching</h3>
+          <p class="feature-desc">Discover which roles your profile is best suited for, with match percentage scores and
+            reasoning.</p>
+          <div class="feature-tag badge badge-amber">Smart match</div>
+        </div>
+
+        <div class="feature-card scroll-reveal delay-5">
+          <div class="feature-icon" style="background:linear-gradient(135deg,#818cf8,#6366f1)">🎤</div>
+          <h3 class="feature-title">Interview Prep</h3>
+          <p class="feature-desc">Get personalized interview questions and tips based on your resume and target role.
+          </p>
+          <div class="feature-tag badge badge-purple">Personalized</div>
+        </div>
+
+        <div class="feature-card feature-card-cta scroll-reveal delay-5">
+          <div class="feature-cta-content">
+            <h3>Ready to get hired?</h3>
+            <p>Upload your resume and get your full analysis in under 30 seconds.</p>
+            <a href="app.html" class="btn btn-primary">Start for free →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ──────────────────────────────────────── -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header text-center scroll-reveal">
+        <div class="section-label">✦ How It Works</div>
+        <h2 class="section-title">Three steps to your dream job</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card scroll-reveal delay-1">
+          <div class="step-number">01</div>
+          <div class="step-icon">📄</div>
+          <h3>Upload or Paste</h3>
+          <p>Drag-and-drop your resume file or paste the text directly. We support PDF, DOCX, and TXT.</p>
+        </div>
+        <div class="step-connector scroll-reveal delay-2">→</div>
+        <div class="step-card scroll-reveal delay-2">
+          <div class="step-number">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Analyzes</h3>
+          <p>Our AI engine runs five deep analyses on your resume against real-world hiring criteria.</p>
+        </div>
+        <div class="step-connector scroll-reveal delay-3">→</div>
+        <div class="step-card scroll-reveal delay-3">
+          <div class="step-number">03</div>
+          <div class="step-icon">🚀</div>
+          <h3>Get Results</h3>
+          <p>Receive your ATS score, skill gaps, rewritten resume, role matches, and interview tips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ─────────────────────────────────────────────── -->
+  <section class="stats-section section-sm">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item scroll-reveal">
+          <div class="stat-num" data-count="12400">0</div>
+          <div class="stat-label">Resumes analyzed</div>
+        </div>
+        <div class="stat-item scroll-reveal delay-1">
+          <div class="stat-num" data-count="78">0</div>
+          <div class="stat-label">% average ATS score boost</div>
+        </div>
+        <div class="stat-item scroll-reveal delay-2">
+          <div class="stat-num" data-count="4890">0</div>
+          <div class="stat-label">Job offers received</div>
+        </div>
+        <div class="stat-item scroll-reveal delay-3">
+          <div class="stat-num" data-count="30">0</div>
+          <div class="stat-label">Seconds for full analysis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Us ──────────────────────────────────────── -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header text-center scroll-reveal">
+        <div class="section-label">✦ Get In Touch</div>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Have a question, feedback, or just want to say hello? We'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card card scroll-reveal delay-1">
+          <div class="contact-icon">📧</div>
+          <h3 class="contact-card-title">Email Us</h3>
+          <p class="contact-card-desc">Drop us a message anytime — we usually respond within 24 hours.</p>
+          <a href="mailto:jesmenv18@gmail.com" class="contact-email">jesmenv18@gmail.com</a>
+        </div>
+
+        <div class="contact-card card scroll-reveal delay-2">
+          <div class="contact-icon">💬</div>
+          <h3 class="contact-card-title">Feature Requests</h3>
+          <p class="contact-card-desc">Have an idea to make HireGen AI better? We read every suggestion and build the
+            best ones.</p>
+          <a href="mailto:jesmenv18@gmail.com?subject=Feature%20Request" class="contact-email">Send a suggestion →</a>
+        </div>
+
+        <div class="contact-card card scroll-reveal delay-3">
+          <div class="contact-icon">🐛</div>
+          <h3 class="contact-card-title">Report a Bug</h3>
+          <p class="contact-card-desc">Found something broken? Let us know and we'll fix it ASAP.</p>
+          <a href="mailto:jesmenv18@gmail.com?subject=Bug%20Report" class="contact-email">Report an issue →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CTA Banner ────────────────────────────────────────── -->
+  <section class="cta-banner section-sm">
+    <div class="container">
+      <div class="cta-inner card-glass scroll-reveal">
+        <div class="cta-bg-blur"></div>
+        <h2 class="cta-title">Your dream job is one upload away</h2>
+        <p class="cta-subtitle">Join 12,400+ job seekers who landed interviews faster with HireGen AI.</p>
+        <a href="app.html" class="btn btn-primary btn-lg">✦ Analyze My Resume — It's Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:10px">
+          <div class="logo-icon">⚡</div>
+          HireGen AI
+        </div>
+        <p class="footer-tagline">AI-powered resume intelligence for the modern job seeker.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <a href="app.html">App</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-links-group">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 HireGen AI. All rights reserved.</p>
+      <p>Made with ❤️ for job seekers everywhere</p>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+
+</html>
